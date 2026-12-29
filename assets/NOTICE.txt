@@ -1,0 +1,6 @@
+印盒记 Android 版第三方声明
+
+Flutter 的引擎、框架、Dart 依赖和 Material 图标许可见 Flutter 许可证页。
+AndroidX、Kotlin 标准库、kotlinx.coroutines、kotlinx.serialization、Guava ListenableFuture、JetBrains Annotations 和 ReLinker 采用 Apache License 2.0。完整条款随包提供。
+Android Open Source Project / Google LLC / JetBrains s.r.o. / Keepsafe Software Inc.
+SQLite 核心由其作者置于公有领域。

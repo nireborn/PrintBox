@@ -1,0 +1,37 @@
+plugins {
+    id "com.android.application"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+def keys = new Properties()
+def fileKeys = rootProject.file("key.properties")
+if (fileKeys.exists()) { fileKeys.withInputStream { keys.load(it) } }
+android {
+    namespace = "cn.printbox.journal"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    defaultConfig {
+        applicationId = "cn.printbox.journal"
+        minSdk = 24
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+    signingConfigs {
+        if (fileKeys.exists()) {
+            release {
+                storeFile = file(keys['storeFile'])
+                storePassword = keys['storePassword']
+                keyAlias = keys['keyAlias']
+                keyPassword = keys['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig = fileKeys.exists() ? signingConfigs.release : signingConfigs.debug }
+    }
+}
+flutter { source = "../.." }

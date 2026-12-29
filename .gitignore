@@ -1,0 +1,16 @@
+build/
+.dart_tool/
+.fvm/
+.flutter-plugins*
+android/.gradle/
+android/local.properties
+*.jks
+*.keystore
+*.p12
+key.properties
+*.apk
+*.iml
+.idea/
+
+# 项目排除路径
+/out/
